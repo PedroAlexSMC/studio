@@ -5,6 +5,7 @@ export type SupportedDriver =
   | "starbase"
   | "cloudflare-d1"
   | "cloudflare-wae"
+  | "singlestore"
   | "sqlite-filehandler";
 
 export type SavedConnectionStorage = "remote" | "local";

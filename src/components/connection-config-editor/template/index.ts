@@ -4,6 +4,7 @@ import { CloudflareWAEConnectionTemplate } from "./cloudflare-wae";
 import { MySQLConnectionTemplate } from "./mysql";
 import { PostgresConnectionTemplate } from "./postgres";
 import { RqliteConnectionTemplate } from "./rqlite";
+import { SingleStoreConnectionTemplate } from "./singlestore";
 import { SqliteConnectionTemplate } from "./sqlite";
 import { StarbaseConnectionTemplate } from "./starbase";
 import { TursoConnectionTemplate } from "./turso";
@@ -24,5 +25,6 @@ export const ConnectionTemplateDictionary: Record<
   starbasedb: StarbaseConnectionTemplate,
 
   mysql: MySQLConnectionTemplate,
+  singlestore: SingleStoreConnectionTemplate,
   postgres: PostgresConnectionTemplate,
 };

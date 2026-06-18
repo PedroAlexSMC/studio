@@ -18,6 +18,7 @@ export function getDatabaseFriendlyName(type: string) {
   if (type === "sqlite") return "SQLite";
   if (type === "sqlite-filehandler") return "SQLite";
   if (type === "mysql") return "MySQL";
+  if (type === "singlestore") return "SingleStore";
   if (type === "postgres") return "PostgreSQL";
   if (type === "rqlite") return "rqlite";
   if (type === "turso") return "Turso";
@@ -39,6 +40,7 @@ export function getDatabaseFriendlyName(type: string) {
 
 export function getDatabaseIcon(type: string) {
   if (type === "mysql") return MySQLIcon;
+  if (type === "singlestore") return MySQLIcon;
   if (type === "postgres") return PostgreIcon;
   if (
     type === "cloudflare" ||
@@ -58,6 +60,7 @@ export function getDatabaseIcon(type: string) {
 
 export function getDatabaseVisual(type: string) {
   if (type === "mysql") return MySQLVisual;
+  if (type === "singlestore") return MySQLVisual;
   if (type === "sqlite") return SQLiteVisual;
   if (type === "postgres") return GeneralVisual;
   if (type === "board") return BoardVisual;

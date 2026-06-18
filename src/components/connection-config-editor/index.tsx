@@ -205,6 +205,7 @@ export interface CommonConnectionConfig {
   username?: string;
   password?: string;
   token?: string;
+  url?: string;
   host?: string;
   port?: string;
   database?: string;

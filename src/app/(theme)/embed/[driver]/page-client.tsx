@@ -64,7 +64,11 @@ function createDatabaseDriver(driverName: string, queryable: EmbedQueryable) {
     return new SqliteLikeBaseDriver(queryable);
   } else if (driverName === "starbase") {
     return new SqliteLikeBaseDriver(queryable);
-  } else if (driverName === "mysql" || driverName === "dolt") {
+  } else if (
+    driverName === "mysql" ||
+    driverName === "singlestore" ||
+    driverName === "dolt"
+  ) {
     return new MySQLLikeDriver(queryable, "");
   } else if (driverName === "postgres") {
     return new PostgresLikeDriver(queryable);
@@ -78,7 +82,7 @@ function createEmbedExtensions(driverName: string) {
     return [...createSQLiteExtensions(), new LocalSettingSidebar()];
   } else if (driverName === "sqlite" || driverName === "starbase") {
     return [...createSQLiteExtensions(), new LocalSettingSidebar()];
-  } else if (driverName === "mysql") {
+  } else if (driverName === "mysql" || driverName === "singlestore") {
     return createMySQLExtensions();
   } else if (driverName === "dolt") {
     return [...createMySQLExtensions(), new DoltExtension()];

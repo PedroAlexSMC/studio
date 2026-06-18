@@ -29,7 +29,7 @@ export function createOuterbaseDatabaseDriver(
 
   if (type === "postgres") {
     return new PostgresLikeDriver(queryable);
-  } else if (type === "mysql") {
+  } else if (type === "mysql" || type === "singlestore") {
     return new MySQLLikeDriver(queryable);
   }
 

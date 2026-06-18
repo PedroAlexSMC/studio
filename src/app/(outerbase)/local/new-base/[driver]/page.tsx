@@ -22,6 +22,7 @@ export default function LocalNewBasePage() {
   const searchParams = useSearchParams()
   const [value, setValue] = useState<CommonConnectionConfig>({
     name: "",
+    url: searchParams.get("url") ?? "",
     host: searchParams.get("url") ?? "",
     ...(driver === "starbase" ? {
       starbase_type: searchParams.get("type") ?? "internal"

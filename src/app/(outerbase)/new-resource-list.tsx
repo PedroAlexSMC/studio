@@ -64,6 +64,12 @@ export function getCreateResourceTypeList(
         : "/local/new-base/mysql",
     },
     {
+      name: "SingleStore",
+      icon: MySQLIcon,
+      href: workspaceId ? "" : "/local/new-base/singlestore",
+      colorClassName: "text-rose-500",
+    },
+    {
       name: "SQLite",
       icon: SQLiteIcon,
       href: workspaceId ? "" : "/local/new-base/sqlite-filehandler",

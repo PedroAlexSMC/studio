@@ -83,7 +83,7 @@ export default function OuterbaseSourcePage() {
           ...outerbaseSpecifiedDrivers,
         ]),
       ];
-    } else if (dialect === "mysql") {
+    } else if (dialect === "mysql" || dialect === "singlestore") {
       return [
         new MySQLLikeDriver(
           new OuterbaseQueryable(outerbaseConfig),

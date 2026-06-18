@@ -2,9 +2,11 @@ import { SavedConnectionRawLocalStorage } from "@/app/(theme)/connect/saved-conn
 import { CloudflareD1Queryable } from "./database/cloudflare-d1";
 import CloudflareWAEDriver from "./database/cloudflare-wae";
 import { RqliteQueryable } from "./database/rqlite";
+import { SingleStoreDataApiQueryable } from "./database/singlestore";
 import { StarbaseQuery } from "./database/starbasedb";
 import TursoDriver from "./database/turso";
 import { ValtownQueryable } from "./database/valtown";
+import MySQLLikeDriver from "./mysql/mysql-driver";
 import { SqliteLikeBaseDriver } from "./sqlite-base-driver";
 
 export function createLocalDriver(conn: SavedConnectionRawLocalStorage) {
@@ -26,6 +28,19 @@ export function createLocalDriver(conn: SavedConnectionRawLocalStorage) {
     return new SqliteLikeBaseDriver(new StarbaseQuery(conn.url!, conn.token!));
   } else if (conn.driver === "cloudflare-wae") {
     return new CloudflareWAEDriver(conn.username!, conn.token!);
+  } else if (conn.driver === "singlestore") {
+    return new MySQLLikeDriver(
+      new SingleStoreDataApiQueryable(
+        conn.url!,
+        {
+          token: conn.token,
+          username: conn.username,
+          password: conn.password,
+        },
+        conn.database
+      ),
+      conn.database ?? ""
+    );
   }
 
   return new TursoDriver(conn.url!, conn.token!, true);
